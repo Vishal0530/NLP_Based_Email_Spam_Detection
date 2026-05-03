@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pkl
+*.csv
+logs/
+.env
+venv/
+.ipynb_checkpoints/
+\nspam_detection.egg-info/\n**/build/\n**/dist/\n\n# Testing\n.pytest_cache/\n.coverage\ncoverage.xml\nhtmlcov/\n\n# IDE/OS\n.DS_Store\nThumbs.db\n.vscode/\n.idea/\n
