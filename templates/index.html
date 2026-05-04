@@ -54,7 +54,7 @@
                                 <strong>{{ spam_score }}%</strong>
                             </div>
                             <div class="meter">
-                                <span class="meter-fill spam-fill" style="width: {{ spam_score }}%;"></span>
+                                <span class="meter-fill spam-fill" data-width="{{ spam_score }}"></span>
                             </div>
                         </div>
                         <div>
@@ -63,7 +63,7 @@
                                 <strong>{{ ham_score }}%</strong>
                             </div>
                             <div class="meter">
-                                <span class="meter-fill ham-fill" style="width: {{ ham_score }}%;"></span>
+                                <span class="meter-fill ham-fill" data-width="{{ ham_score }}"></span>
                             </div>
                         </div>
                     </div>
