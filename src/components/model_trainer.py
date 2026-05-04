@@ -58,7 +58,7 @@ class ModelTrainer:
             logging.info(f"Best model: {best_model_name} | Precision: {best_precision:.4f}")
             save_object(self.model_trainer_config.trained_model_file_path, best_model)
 
-            return report, best_model_name
+            return report
 
         except Exception as e:
             raise CustomException(e, sys)

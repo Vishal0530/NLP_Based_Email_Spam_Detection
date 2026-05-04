@@ -19,12 +19,14 @@ class PredictPipeline:
             text = features['message'].values[0]
             text_vector = vectorizer.transform([text]).toarray()
             prediction = model.predict(text_vector)[0]
-            confidence = model.predict_proba(text_vector)[0].max()
+            proba = model.predict_proba(text_vector)[0]
+            confidence = proba.max()
 
             return {
-                "prediction": "Spam" if prediction == 1 else "Ham",
-                "confidence": f"{confidence:.2%}",
-                "model_name": "Latest Best Model"
+                "label": "Spam" if prediction == 1 else "Ham",
+                "spam_percentage": proba[1] * 100,
+                "not_spam_percentage": proba[0] * 100,
+                "confidence_note": f"Model confidence: {confidence:.1%}"
             }
         except Exception as e:
             raise CustomException(e, sys)

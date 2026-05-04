@@ -15,9 +15,7 @@ def get_requirements(file_path: str) -> List[str]:
 setup(
     name='spam_detection',
     version='0.0.1',
-    author='Your Name',
-    author_email='your.email@example.com',
-    description='SMS Spam Detection using TF-IDF and Naive Bayes',
+    author='Author',
     packages=find_packages(),
     install_requires=get_requirements('requirements.txt')
 )
