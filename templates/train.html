@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="shell">
+        <section class="hero">
+            <div>
+                {% if error_message %}
+                    <p class="eyebrow">Training Failed</p>
+                    <h1>Check Logs</h1>
+                    <p class="subtitle">Training could not finish. The error details are saved in the logs folder.</p>
+                {% else %}
+                    <p class="eyebrow">Training Completed</p>
+                    <h1>{{ best_model_name }}</h1>
+                    <p class="subtitle">The data was processed, the model was trained, and the latest model files were saved.</p>
+                {% endif %}
+            </div>
+            <a class="train-link" href="/">Back</a>
+        </section>
+
+        {% if error_message %}
+            <section class="panel error-panel">
+                <h2>Error Details</h2>
+                <pre>{{ error_message }}</pre>
+            </section>
+        {% else %}
+            <section class="metrics-grid">
+                {% for model_name, model_metrics in metrics.items() %}
+                    <article class="metric-card">
+                        <h2>{{ model_name }}</h2>
+                        <p>Accuracy: <strong>{{ model_metrics.accuracy }}</strong></p>
+                        <p>Precision: <strong>{{ model_metrics.precision }}</strong></p>
+                        <p>Recall: <strong>{{ model_metrics.recall }}</strong></p>
+                        {% if model_metrics.confusion_matrix %}
+                            <div class="confusion-wrap">
+                                <h3>Confusion Matrix</h3>
+                                <table class="confusion-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Actual / Predicted</th>
+                                            <th>Not Spam</th>
+                                            <th>Spam</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th>Not Spam</th>
+                                            <td>{{ model_metrics.confusion_matrix[0][0] }}</td>
+                                            <td>{{ model_metrics.confusion_matrix[0][1] }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Spam</th>
+                                            <td>{{ model_metrics.confusion_matrix[1][0] }}</td>
+                                            <td>{{ model_metrics.confusion_matrix[1][1] }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% endif %}
+                        <pre>{{ model_metrics.classification_report }}</pre>
+                    </article>
+                {% endfor %}
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>

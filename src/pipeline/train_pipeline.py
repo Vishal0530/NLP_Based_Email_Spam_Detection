@@ -17,10 +17,10 @@ class TrainPipeline:
             train_arr, test_arr, _ = transformation.initiate_data_transformation(train_path, test_path)
 
             trainer = ModelTrainer()
-            report = trainer.initiate_model_trainer(train_arr, test_arr)
+            report, best_model_name = trainer.initiate_model_trainer(train_arr, test_arr)
 
             logging.info(">>> Training pipeline completed")
-            return report
+            return report, best_model_name
 
         except Exception as e:
             raise CustomException(e, sys)

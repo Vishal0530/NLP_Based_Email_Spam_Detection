@@ -23,7 +23,8 @@ class PredictPipeline:
 
             return {
                 "prediction": "Spam" if prediction == 1 else "Ham",
-                "confidence": f"{confidence:.2%}"
+                "confidence": f"{confidence:.2%}",
+                "model_name": "Latest Best Model"
             }
         except Exception as e:
             raise CustomException(e, sys)

@@ -1,12 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Spam Detector</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Email Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-  <h1>Spam Detection App</h1>
-  <p>Check whether a message is Spam or Ham using Machine Learning.</p>
-  <a href="/predictdata">Try the Detector →</a>
+    <main class="shell">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">NLP Project</p>
+                <h1>Spam Email Detection</h1>
+                <p class="subtitle">Enter a message below to check whether it looks like spam or a normal message.</p>
+            </div>
+            <a class="train-link" href="/train" data-loading-link>Train Model</a>
+        </section>
+
+        <section class="workspace">
+            <form method="post" action="/" class="panel">
+                <label for="message">Message text</label>
+                <textarea id="message" name="message" rows="9"
+                    placeholder="Example: Congratulations! You have won a free reward. Claim now.">{{ message }}</textarea>
+                <div class="example-actions">
+                    <button type="button" class="ghost-button"
+                        data-example="Dear customer, your bank account has been blocked. Verify your account immediately to avoid suspension.">
+                        Spam Example
+                    </button>
+                    <button type="button" class="ghost-button"
+                        data-example="Hi Rahul, please send me the assignment notes after class today.">
+                        Not Spam Example
+                    </button>
+                </div>
+                <button type="submit" data-submit-button>Check</button>
+            </form>
+
+            <aside class="result">
+                <h2>Prediction</h2>
+                {% if prediction %}
+                    <p class="badge {{ 'spam' if prediction.label == 'Spam' else 'ham' }}">{{ prediction.label }}</p>
+                    {% if prediction.model_name %}
+                        <p class="model-name">Prediction by: <strong>{{ prediction.model_name }}</strong></p>
+                    {% endif %}
+                    {% if prediction.warning_message %}
+                        <p class="warning">{{ prediction.warning_message }}</p>
+                    {% endif %}
+                    {% set spam_score = prediction.spam_percentage | default(0, true) %}
+                    {% set ham_score  = prediction.not_spam_percentage | default(0, true) %}
+                    <div class="score-list">
+                        <div>
+                            <div class="score-row">
+                                <span>Spam</span>
+                                <strong>{{ spam_score }}%</strong>
+                            </div>
+                            <div class="meter">
+                                <span class="meter-fill spam-fill" style="width: {{ spam_score }}%;"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="score-row">
+                                <span>Not Spam</span>
+                                <strong>{{ ham_score }}%</strong>
+                            </div>
+                            <div class="meter">
+                                <span class="meter-fill ham-fill" style="width: {{ ham_score }}%;"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>{{ prediction.confidence_note }}</p>
+                {% else %}
+                    <p class="muted">Result will be shown here after checking the message.</p>
+                {% endif %}
+            </aside>
+        </section>
+    </main>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-box">
+            <span class="spinner"></span>
+            <strong>Training model...</strong>
+            <p>This may take a few seconds because the data is being processed again.</p>
+        </div>
+    </div>
+
+    <script>
+        const messageInput   = document.getElementById("message");
+        const submitButton   = document.querySelector("[data-submit-button]");
+        const loadingOverlay = document.getElementById("loadingOverlay");
+
+        document.querySelectorAll("[data-example]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                messageInput.value = btn.dataset.example;
+                messageInput.focus();
+            });
+        });
+
+        document.querySelectorAll("[data-loading-link]").forEach((link) => {
+            link.addEventListener("click", () => {
+                loadingOverlay.classList.add("active");
+            });
+        });
+
+        if (submitButton) {
+            submitButton.closest("form").addEventListener("submit", () => {
+                submitButton.textContent = "Checking...";
+                submitButton.disabled = true;
+            });
+        }
+    </script>
 </body>
 </html>
