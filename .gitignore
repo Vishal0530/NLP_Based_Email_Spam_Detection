@@ -1,9 +1,41 @@
+# ==============================
+# Python
+# ==============================
 __pycache__/
-*.pyc
-*.pkl
-*.csv
-logs/
-.env
+*.py[cod]
+*.so
+
+
 venv/
-.ipynb_checkpoints/
-\nspam_detection.egg-info/\n**/build/\n**/dist/\n\n# Testing\n.pytest_cache/\n.coverage\ncoverage.xml\nhtmlcov/\n\n# IDE/OS\n.DS_Store\nThumbs.db\n.vscode/\n.idea/\n
+env/
+ENV/
+.venv/
+.env
+.env.*
+
+logs/
+*.log
+
+
+# ==============================
+# Build / Distribution
+# ==============================
+build/
+dist/
+*.egg-info/
+
+# ==============================
+# Testing
+# ==============================
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ==============================
+# IDE / OS
+# ==============================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
