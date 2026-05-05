@@ -1,41 +1,5 @@
-# ==============================
-# Python
-# ==============================
 __pycache__/
-*.py[cod]
-*.so
-
-
-venv/
-env/
-ENV/
-.venv/
-.env
-.env.*
-
+*.pyc
 logs/
-*.log
-
-
-# ==============================
-# Build / Distribution
-# ==============================
-build/
-dist/
-*.egg-info/
-
-# ==============================
-# Testing
-# ==============================
-.pytest_cache/
-.coverage
-coverage.xml
-htmlcov/
-
-# ==============================
-# IDE / OS
-# ==============================
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+.env
+venv/
