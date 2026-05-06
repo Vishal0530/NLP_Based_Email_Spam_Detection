@@ -20,6 +20,11 @@ spam_detection/
 └── requirements.txt
 ```
 
+## venv
+```bash
+python -m venv venv
+venv\Scripts\Activate.ps1
+```
 ## Setup
 
 ```bash
@@ -29,13 +34,14 @@ pip install -r requirements.txt
 ## Train the model
 
 ```bash
-python src/components/data_ingestion.py
+python -m src.pipeline.train_pipeline
 ```
 
-Or using the pipeline:
+
+Or using the ingestion:
 
 ```bash
-python src/pipeline/train_pipeline.py
+python -m src.components.data_ingestion.py
 ```
 
 ## Run the Flask app

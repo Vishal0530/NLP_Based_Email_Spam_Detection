@@ -22,16 +22,8 @@ class DataIngestion:
     def initiate_data_ingestion(self):
         logging.info("Entered the data ingestion method")
         try:
-            df = pd.read_csv('notebook/data/spam.csv', encoding='latin-1')
+            df = pd.read_csv('notebook/data/cleaned_spam.csv')
             logging.info("Read dataset as dataframe")
-
-            # Drop unnamed filler columns, rename to readable names
-            df.drop(columns=['Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4'], inplace=True, errors='ignore')
-            df.rename(columns={'v1': 'target', 'v2': 'text'}, inplace=True)
-
-            # Remove duplicate rows
-            df = df.drop_duplicates(keep='first')
-            logging.info(f"Dataset shape after cleaning: {df.shape}")
 
             os.makedirs(os.path.dirname(self.ingestion_config.raw_data_path), exist_ok=True)
             df.to_csv(self.ingestion_config.raw_data_path, index=False, header=True)

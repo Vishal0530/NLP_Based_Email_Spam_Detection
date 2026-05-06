@@ -1,16 +1,9 @@
 import os
 import sys
 from dataclasses import dataclass
-
-from sklearn.naive_bayes import GaussianNB, MultinomialNB, BernoulliNB
-from sklearn.linear_model import LogisticRegression
-from sklearn.svm import SVC
-from sklearn.ensemble import RandomForestClassifier, AdaBoostClassifier, GradientBoostingClassifier
-from sklearn.tree import DecisionTreeClassifier
-from sklearn.neighbors import KNeighborsClassifier
+from sklearn.naive_bayes import MultinomialNB, BernoulliNB
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, precision_score
-from sklearn.model_selection import GridSearchCV
-
 from src.exception import CustomException
 from src.logger import logging
 from src.utils import save_object, evaluate_model
@@ -85,7 +78,7 @@ class ModelTrainer:
             precision = precision_score(y_test, predicted)
             accuracy  = accuracy_score(y_test, predicted)
 
-            logging.info(f"Final → Accuracy: {accuracy:.4f} | Precision: {precision:.4f}")
+            logging.info(f"Final  Accuracy: {accuracy:.4f} and Precision: {precision:.4f}")
             return model_report
 
         except Exception as e:
